@@ -65,7 +65,8 @@ async function refresh() {
         caption.textContent = formatRange(day, time, length);
         if (!remaining) {
           const state = document.createElement('small');
-          state.textContent = slotStatus === 'held' ? 'On hold' : 'Booked';
+          if (slotStatus === 'held') state.textContent = 'On hold';
+          else state.textContent = Number(length) > 60 ? 'Overlaps a booking' : 'Booked';
           caption.append(state);
         }
         label.append(radio, caption);
