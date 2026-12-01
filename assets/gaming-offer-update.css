@@ -1,0 +1,15 @@
+/* Shared offer announcement for Wildcat's gaming pages. */
+.gaming-offer-update {
+  box-sizing: border-box;
+  width: min(100%, 69rem);
+  margin: 1rem auto;
+  padding: clamp(1rem, 3vw, 1.5rem);
+  color: #fff4f5;
+  background: radial-gradient(ellipse at top right, #661f33, transparent 65%), #28151b;
+  border: 1px solid #a7485c;
+  border-radius: .75rem;
+}
+.cafe-page .gaming-offer-update { width: min(calc(100% - 2rem), 69rem); }
+.gaming-offer-update h2 { margin: .25rem 0 .5rem; color: inherit; }
+.gaming-offer-update p { margin: 0; color: #ffe0e6; }
+.gaming-offer-update .gaming-offer-status { color: #ffc2cd; font-weight: 700; }
