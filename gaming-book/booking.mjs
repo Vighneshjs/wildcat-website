@@ -22,7 +22,7 @@ let sequence = 0;
 let result;
 let visibleTimes = '';
 const today = dateInIndia();
-date.value = date.min = today < '2026-12-01' ? '2026-12-01' : today;
+date.value = date.min = today < '2026-12-02' ? '2026-12-02' : today;
 date.max = new Date(Date.parse(today) + 14 * 86400000).toISOString().slice(0, 10);
 
 function updateSummary() {

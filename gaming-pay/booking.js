@@ -7,7 +7,7 @@ const indiaDate = new Intl.DateTimeFormat("en-CA", {
 });
 
 const today = indiaDate.format(new Date());
-bookingForm.elements.date.min = today < "2026-12-01" ? "2026-12-01" : today;
+bookingForm.elements.date.min = today < "2026-12-02" ? "2026-12-02" : today;
 bookingForm.hidden = false;
 
 bookingForm.addEventListener("submit", event => {

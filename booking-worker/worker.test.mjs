@@ -62,7 +62,7 @@ test('shared capacity, atomic owner edits, and captured payment replay', async t
   const env = { DB, SITE_ORIGIN: 'https://staging.example.net', OWNER_TOKEN: 'owner-test', RAZORPAY_KEY_ID: 'rzp_test_x',
     RAZORPAY_KEY_SECRET: 'test-key', RAZORPAY_WEBHOOK_SECRET: 'test-webhook' };
   const tomorrow = new Date(Date.now() + 86400000 + 19800000).toISOString().slice(0, 10);
-  const date = tomorrow < '2026-12-01' ? '2026-12-01' : tomorrow;
+  const date = tomorrow < '2026-12-02' ? '2026-12-02' : tomorrow;
   let orders = 0;
   t.mock.method(globalThis, 'fetch', async (_url, options) => {
     if (String(_url).endsWith('/payments/pay_checkout')) {
@@ -143,7 +143,7 @@ test('Razorpay Test Mode creates an order for the selected package', {
   };
   assert.ok(env.RAZORPAY_KEY_ID.startsWith('rzp_test_'));
   const tomorrow = new Date(Date.now() + 86400000 + 19800000).toISOString().slice(0, 10);
-  const date = tomorrow < '2026-12-01' ? '2026-12-01' : tomorrow;
+  const date = tomorrow < '2026-12-02' ? '2026-12-02' : tomorrow;
   const response = await worker.fetch(new Request('https://staging.example.net/bookings', {
     method: 'POST', body: JSON.stringify({ date, time: '11:00', minutes: 120,
       name: 'Wildcat QA', phone: '9999999999' }),
@@ -162,7 +162,7 @@ test('five free launch coupons are confirmed, capped and eligible for counter ch
   const env = { DB, SITE_ORIGIN: 'https://staging.example.net', COUNTER_TOKEN: 'counter-test',
     RAZORPAY_KEY_ID: 'rzp_test_fixture', RAZORPAY_KEY_SECRET: 'fixture', RAZORPAY_WEBHOOK_SECRET: 'fixture' };
   const tomorrow = new Date(Date.now() + 106200000).toISOString().slice(0, 10);
-  const date = tomorrow < '2026-12-01' ? '2026-12-01' : tomorrow;
+  const date = tomorrow < '2026-12-02' ? '2026-12-02' : tomorrow;
   const call = (path, data, headers) => worker.fetch(new Request('https://staging.example.net' + path,
     { method: data ? 'POST' : 'GET', headers, body: data && JSON.stringify(data) }), env);
   const availability = async () => (await call('/availability?date=' + date + '&minutes=60')).json();

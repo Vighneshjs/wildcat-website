@@ -12,7 +12,7 @@ function check(condition, message, status = 400) {
 }
 const validTime = /^(?:[01]\d|2[0-3]):(?:00|30)$/;
 const instant = (date, time) => Date.parse(date + 'T' + time + ':00+05:30') / 1000;
-const firstCustomerDate = '2026-12-01';
+const firstCustomerDate = '2026-12-02';
 function windowFor(date, config, owner = false) {
   check(typeof date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(date), 'Choose a valid date.');
   const midnight = instant(date, '00:00');
@@ -20,7 +20,7 @@ function windowFor(date, config, owner = false) {
   check(midnight >= today && midnight <= today + 14 * DAY &&
     new Date((midnight + 19800) * 1000).toISOString().slice(0, 10) === date,
     'Choose a valid date within the next 14 days.');
-  check(owner || date >= firstCustomerDate, 'Online sessions start on December 1, 2026.');
+  check(owner || date >= firstCustomerDate, 'Online sessions start on December 2, 2026.');
   return [instant(date, config.opens), instant(date, config.closes)];
 }
 function lengthOf(minutes) {
